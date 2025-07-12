@@ -1,38 +1,246 @@
-import React from 'react';
-import { PlusCircle, Save, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import React from "react";
+import { PlusCircle, Save, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
-const PuppyForm = ({ puppy, onFieldChange, handleSubmit, bornLitters, formTitle, submitText, cancelEdit }) => {
-  const registryOptions = ["ACA", "CKC", "AKC"];
-  const coatTypeOptions = ["Short Coat", "Long Coat"];
+const REGISTRY_OPTIONS = ["AKC", "CKC", "ACA", "None"];
+const COAT_TYPE_OPTIONS = [
+  "Short Coat (Smooth)",
+  "Long Coat",
+  "Medium / Plush",
+];
+const STATUS_OPTIONS = [
+  "Available",
+  "Reserved – Deposit",
+  "Pending",
+  "Hold",
+  "Adopted",
+];
 
+export default function PuppyForm({
+  puppy,
+  onFieldChange,
+  handleSubmit,
+  bornLitters = [],
+  formTitle = "Add Puppy",
+  submitText = "Save",
+  cancelEdit,
+}) {
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 p-4 border rounded-lg bg-accent/10 mb-6">
-      <h3 className="text-lg font-serif text-primary flex items-center"><PlusCircle className="mr-2" /> {formTitle}</h3>
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-4 p-4 border rounded-lg bg-accent/10 mb-6"
+    >
+      <h3 className="text-lg font-serif text-primary flex items-center">
+        <PlusCircle className="mr-2" />
+        {formTitle}
+      </h3>
+
+      {/* ---------- Main grid ---------- */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div><Label htmlFor="puppyName">Name</Label><Input id="puppyName" value={puppy.name} onChange={e => onFieldChange('name', e.target.value)} /></div>
-        <div><Label htmlFor="puppyGender">Gender</Label><Select onValueChange={(v) => onFieldChange('gender', v)} value={puppy.gender}><SelectTrigger><SelectValue/></SelectTrigger><SelectContent><SelectItem value="Male">Male</SelectItem><SelectItem value="Female">Female</SelectItem></SelectContent></Select></div>
-        <div><Label htmlFor="puppyDob">Date of Birth</Label><Input id="puppyDob" type="date" value={puppy.dob} onChange={e => onFieldChange('dob', e.target.value)} /></div>
-        <div><Label htmlFor="puppyColor">Color</Label><Input id="puppyColor" value={puppy.color} onChange={e => onFieldChange('color', e.target.value)} /></div>
-        <div><Label htmlFor="puppyRegistry">Registry</Label><Select onValueChange={(v) => onFieldChange('registry', v)} value={puppy.registry}><SelectTrigger><SelectValue placeholder="Select Registry" /></SelectTrigger><SelectContent>{registryOptions.map(opt => <SelectItem key={opt} value={opt}>{opt}</SelectItem>)}</SelectContent></Select></div>
-        <div><Label htmlFor="puppyCoatType">Coat Type</Label><Select onValueChange={(v) => onFieldChange('coat_type', v)} value={puppy.coat_type}><SelectTrigger><SelectValue placeholder="Select Coat Type" /></SelectTrigger><SelectContent>{coatTypeOptions.map(opt => <SelectItem key={opt} value={opt}>{opt}</SelectItem>)}</SelectContent></Select></div>
-        <div><Label htmlFor="puppyPrice">Price</Label><Input id="puppyPrice" type="number" value={puppy.price} onChange={e => onFieldChange('price', e.target.value)} /></div>
-        <div><Label htmlFor="puppyStatus">Status</Label><Select onValueChange={(v) => onFieldChange('status', v)} value={puppy.status}><SelectTrigger><SelectValue/></SelectTrigger><SelectContent><SelectItem value="Available">Available</SelectItem><SelectItem value="Adopted">Adopted</SelectItem></SelectContent></Select></div>
-        <div className="lg:col-span-1"><Label htmlFor="puppyLitter">Litter</Label><Select onValueChange={(v) => onFieldChange('litter_id', v)} value={puppy.litter_id}><SelectTrigger><SelectValue placeholder="Assign to litter"/></SelectTrigger><SelectContent><SelectItem value={null}>None</SelectItem>{bornLitters.map(l => <SelectItem key={l.id} value={l.id}>{l.sire} & {l.dam}</SelectItem>)}</SelectContent></Select></div>
+        {/* Name */}
+        <FormInput
+          id="puppyName"
+          label="Name"
+          value={puppy.name}
+          onChange={(v) => onFieldChange("name", v)}
+        />
+
+        {/* Gender */}
+        <FormSelect
+          id="puppyGender"
+          label="Gender"
+          value={puppy.gender}
+          options={["Male", "Female"]}
+          onChange={(v) => onFieldChange("gender", v)}
+        />
+
+        {/* DOB */}
+        <FormInput
+          id="puppyDob"
+          type="date"
+          label="Date of Birth"
+          value={puppy.dob}
+          onChange={(v) => onFieldChange("dob", v)}
+        />
+
+        {/* Color */}
+        <FormInput
+          id="puppyColor"
+          label="Color / Pattern"
+          value={puppy.color}
+          onChange={(v) => onFieldChange("color", v)}
+        />
+
+        {/* Registry */}
+        <FormSelect
+          id="puppyRegistry"
+          label="Registry"
+          placeholder="Choose registry"
+          value={puppy.registry}
+          options={REGISTRY_OPTIONS}
+          onChange={(v) => onFieldChange("registry", v)}
+        />
+
+        {/* Coat */}
+        <FormSelect
+          id="puppyCoat"
+          label="Coat Type"
+          placeholder="Choose coat"
+          value={puppy.coat_type}
+          options={COAT_TYPE_OPTIONS}
+          onChange={(v) => onFieldChange("coat_type", v)}
+        />
+
+        {/* Price */}
+        <FormInput
+          id="puppyPrice"
+          type="number"
+          label="Price (US$)"
+          min="0"
+          step="50"
+          value={puppy.price}
+          onChange={(v) => onFieldChange("price", v)}
+        />
+
+        {/* Status */}
+        <FormSelect
+          id="puppyStatus"
+          label="Status"
+          value={puppy.status}
+          options={STATUS_OPTIONS}
+          onChange={(v) => onFieldChange("status", v)}
+        />
+
+        {/* Litter link */}
+        <FormSelect
+          id="puppyLitter"
+          label="Litter"
+          placeholder="Assign litter"
+          value={puppy.litter_id}
+          options={bornLitters.map((l) => ({
+            value: l.id,
+            label: `${l.sire} × ${l.dam}`,
+          }))}
+          noneLabel="Unassigned"
+          onChange={(v) => onFieldChange("litter_id", v)}
+        />
       </div>
-      <div><Label htmlFor="puppyImageUrl">Image URL</Label><Input id="puppyImageUrl" value={puppy.image_url} onChange={e => onFieldChange('image_url', e.target.value)} /></div>
-      <div><Label htmlFor="puppyDesc">Description</Label><Textarea id="puppyDesc" value={puppy.description} onChange={e => onFieldChange('description', e.target.value)} /></div>
-      <div><Label htmlFor="puppyNotes">Notes (Internal)</Label><Textarea id="puppyNotes" value={puppy.notes} onChange={e => onFieldChange('notes', e.target.value)} /></div>
+
+      {/* Image URL */}
+      <FormInput
+        id="puppyImageUrl"
+        label="Image URL"
+        value={puppy.image_url}
+        onChange={(v) => onFieldChange("image_url", v)}
+      />
+
+      {/* Description & notes */}
+      <FormTextarea
+        id="puppyDesc"
+        label="Public Description"
+        value={puppy.description}
+        onChange={(v) => onFieldChange("description", v)}
+      />
+      <FormTextarea
+        id="puppyNotes"
+        label="Internal Notes"
+        value={puppy.notes}
+        onChange={(v) => onFieldChange("notes", v)}
+      />
+
+      {/* Action buttons */}
       <div className="flex gap-2 pt-2">
-        <Button type="submit" className="w-full btn-primary"><Save className="mr-2 h-4 w-4" />{submitText}</Button>
-        {submitText.includes('Changes') && <Button type="button" variant="outline" className="w-full" onClick={cancelEdit}><X className="mr-2 h-4 w-4" />Cancel</Button>}
+        <Button type="submit" className="w-full btn-primary">
+          <Save className="h-4 w-4 mr-2" />
+          {submitText}
+        </Button>
+        {cancelEdit && (
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            onClick={cancelEdit}
+          >
+            <X className="h-4 w-4 mr-2" />
+            Cancel
+          </Button>
+        )}
       </div>
     </form>
   );
-};
+}
 
-export default PuppyForm;
+/* ---------- Small helper components to keep things DRY ---------- */
+const FormInput = ({
+  id,
+  label,
+  type = "text",
+  value,
+  onChange,
+  ...rest
+}) => (
+  <div>
+    <Label htmlFor={id}>{label}</Label>
+    <Input
+      id={id}
+      type={type}
+      value={value ?? ""}
+      onChange={(e) => onChange(e.target.value)}
+      {...rest}
+    />
+  </div>
+);
+
+const FormTextarea = ({ id, label, value, onChange }) => (
+  <div>
+    <Label htmlFor={id}>{label}</Label>
+    <Textarea
+      id={id}
+      value={value ?? ""}
+      onChange={(e) => onChange(e.target.value)}
+    />
+  </div>
+);
+
+const FormSelect = ({
+  id,
+  label,
+  value,
+  options = [],
+  placeholder,
+  noneLabel,
+  onChange,
+}) => (
+  <div>
+    <Label htmlFor={id}>{label}</Label>
+    <Select value={value} onValueChange={onChange}>
+      <SelectTrigger>
+        <SelectValue placeholder={placeholder} />
+      </SelectTrigger>
+      <SelectContent>
+        {noneLabel && <SelectItem value="">{noneLabel}</SelectItem>}
+        {options.map((opt) =>
+          typeof opt === "string" ? (
+            <SelectItem key={opt} value={opt}>
+              {opt}
+            </SelectItem>
+          ) : (
+            <SelectItem key={opt.value} value={opt.value}>
+              {opt.label}
+            </SelectItem>
+          )
+        )}
+      </SelectContent>
+    </Select>
+  </div>
+);
