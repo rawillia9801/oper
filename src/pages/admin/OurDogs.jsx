@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { Heart, Dna, Award, Loader2, Shirt, BadgeCheck } from 'lucide-react';
+import { Heart, Dna, Loader2, Shirt, BadgeCheck } from 'lucide-react';
 import { supabase } from '@/lib/supabaseClient';
 
 const DogCard = ({ dog, index }) => {
@@ -77,20 +77,22 @@ const OurDogs = () => {
       <motion.div initial="hidden" animate="visible" transition={{ staggerChildren: 0.1 }}>
         <section className="py-16 md:py-24 bg-gradient-to-b from-primary/10 to-background">
           <div className="container mx-auto px-4 text-center">
-             <motion.div variants={{hidden: {opacity:0, y:20}, visible: {opacity:1, y:0, transition:{duration:0.6}}}}>
-                <Heart size={64} className="mx-auto mb-4 text-primary" />
-                <h1 className="text-4xl md:text-5xl font-serif text-primary mb-4">Meet Our Family</h1>
-                <p className="text-lg md:text-xl text-text-secondary max-w-3xl mx-auto">
-                  The heart and soul of our breeding program. These are our beloved family members who produce our exceptional puppies.
-                </p>
-             </motion.div>
+            <motion.div variants={{hidden: {opacity:0, y:20}, visible: {opacity:1, y:0, transition:{duration:0.6}}}}>
+              <Heart size={64} className="mx-auto mb-4 text-primary" />
+              <h1 className="text-4xl md:text-5xl font-serif text-primary mb-4">Meet Our Family</h1>
+              <p className="text-lg md:text-xl text-text-secondary max-w-3xl mx-auto">
+                The heart and soul of our breeding program. These are our beloved family members who produce our exceptional puppies.
+              </p>
+            </motion.div>
           </div>
         </section>
 
         <section className="content-section">
           <div className="container mx-auto px-4">
             {loading ? (
-              <div className="flex justify-center items-center py-12"><Loader2 className="w-12 h-12 animate-spin text-primary" /></div>
+              <div className="flex justify-center items-center py-12">
+                <Loader2 className="w-12 h-12 animate-spin text-primary" />
+              </div>
             ) : breedingDogs.length > 0 ? (
               <div className="space-y-10">
                 {breedingDogs.map((dog, index) => (
@@ -98,7 +100,7 @@ const OurDogs = () => {
                 ))}
               </div>
             ) : (
-               <motion.div 
+              <motion.div 
                 className="text-center py-10 card"
                 variants={{hidden: {opacity:0}, visible: {opacity:1, transition:{delay:0.2}}}}
               >
