@@ -40,7 +40,7 @@ export async function fetchZohoRecord(moduleApiName, recordId) {
     );
   }
 
-  const endpoint = new URL(`${config.proxyUrl.replace(/\/$/, "")}/crm/v8/${moduleApiName}/${recordId}`);
+  const endpoint = createProxyUrl(config.proxyUrl, `crm/v8/${moduleApiName}/${recordId}`);
   const response = await fetch(endpoint.toString(), {
     headers: {
       Accept: "application/json",
@@ -64,7 +64,7 @@ export async function fetchZohoRecords(moduleApiName, params = {}) {
     );
   }
 
-  const endpoint = new URL(`${config.proxyUrl.replace(/\/$/, "")}/crm/v8/${moduleApiName}`);
+  const endpoint = createProxyUrl(config.proxyUrl, `crm/v8/${moduleApiName}`);
   Object.entries(params).forEach(([key, value]) => {
     if (value !== undefined && value !== null && value !== "") {
       endpoint.searchParams.set(key, value);
@@ -83,4 +83,16 @@ export async function fetchZohoRecords(moduleApiName, params = {}) {
 
   const payload = await response.json();
   return Array.isArray(payload.data) ? payload.data : [];
+}
+
+function createProxyUrl(proxyUrl, path) {
+  const base = proxyUrl.replace(/\/$/, "");
+  const target = `${base}/${path.replace(/^\//, "")}`;
+
+  if (/^https?:\/\//i.test(target)) {
+    return new URL(target);
+  }
+
+  const origin = globalThis.location?.origin || "http://localhost";
+  return new URL(target, origin);
 }
