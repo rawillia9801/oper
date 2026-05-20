@@ -16,6 +16,7 @@ import Litters         from "@/pages/admin/Litters";
 import OurDogs         from "@/pages/admin/OurDogs";          // ✅ matches default export
 import WebsitePages    from "@/pages/admin/WebsitePages";
 import Settings        from "@/pages/admin/Settings";
+import AdoptionDetailPage from "@/components/adoptions/AdoptionDetailPage";
 
 /* ── Public pages ─────────────────────────────── */
 import HomePage              from "@/pages/HomePage";
@@ -44,6 +45,15 @@ function App() {
       <Routes>
         {/* ─────────── Admin routes ─────────── */}
         <Route path="/admin-login" element={<AdminLoginPage />} />
+
+        <Route
+          path="/adoptions/:id"
+          element={
+            <ProtectedRoute>
+              <AdoptionDetailPage />
+            </ProtectedRoute>
+          }
+        />
 
         <Route
           path="/admin/*"
