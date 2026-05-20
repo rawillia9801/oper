@@ -17,6 +17,7 @@ import OurDogs         from "@/pages/admin/OurDogs";          // ✅ matches def
 import WebsitePages    from "@/pages/admin/WebsitePages";
 import Settings        from "@/pages/admin/Settings";
 import AdoptionDetailPage from "@/components/adoptions/AdoptionDetailPage";
+import DashboardPage from "@/components/dashboard/DashboardPage";
 
 /* ── Public pages ─────────────────────────────── */
 import HomePage              from "@/pages/HomePage";
@@ -47,6 +48,15 @@ function App() {
         <Route path="/admin-login" element={<AdminLoginPage />} />
 
         <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <DashboardPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
           path="/adoptions/:id"
           element={
             <ProtectedRoute>
@@ -73,7 +83,7 @@ function App() {
 
         {/* ─────────── Public routes ────────── */}
         <Route element={<Layout />}>
-          <Route index                        element={<Navigate to="/adoptions/ADP-2025-0042" replace />} />
+          <Route index                        element={<Navigate to="/dashboard" replace />} />
           <Route path="about-us"              element={<AboutUsPage />} />
           <Route path="available-puppies"     element={<AvailablePuppiesPage />} />
           <Route path="our-dogs"              element={<OurDogsPage />} /> {/* public page */}

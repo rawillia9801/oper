@@ -25,7 +25,7 @@ const AdminLoginPage = () => {
       if (password === LOCAL_ADMIN_PASSWORD) {
         sessionStorage.setItem('swva-admin-auth', 'true');
         toast({ title: 'Login Successful!', description: 'Redirecting to admin panel...' });
-        navigate('/adoptions/ADP-2025-0042');
+        navigate('/dashboard');
         return;
       }
 
@@ -38,7 +38,7 @@ const AdminLoginPage = () => {
       if (data.success) {
         sessionStorage.setItem('swva-admin-auth', 'true');
         toast({ title: 'Login Successful!', description: 'Redirecting to admin panel...' });
-        navigate('/adoptions/ADP-2025-0042');
+        navigate('/dashboard');
       } else {
         toast({ title: 'Login Failed', description: 'Incorrect password. Please try again.', variant: 'destructive' });
         setPassword('');
