@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
 /* ── Layout + helpers ─────────────────────────── */
 import Layout          from "@/components/Layout";
@@ -73,7 +73,7 @@ function App() {
 
         {/* ─────────── Public routes ────────── */}
         <Route element={<Layout />}>
-          <Route index                        element={<HomePage />} />
+          <Route index                        element={<Navigate to="/adoptions/ADP-2025-0042" replace />} />
           <Route path="about-us"              element={<AboutUsPage />} />
           <Route path="available-puppies"     element={<AvailablePuppiesPage />} />
           <Route path="our-dogs"              element={<OurDogsPage />} /> {/* public page */}
