@@ -21,7 +21,7 @@ export const ZOHO_MODULES = {
 
 export function getZohoRuntimeConfig() {
   return {
-    proxyUrl: import.meta.env.VITE_ZOHO_PROXY_URL || null,
+    proxyUrl: import.meta.env.VITE_ZOHO_PROXY_URL || "/api/zoho",
     apiDomain: import.meta.env.VITE_ZOHO_API_DOMAIN || DEFAULT_API_DOMAIN,
   };
 }
